@@ -1,0 +1,9 @@
+# Local build products and caches
+/build/
+/dist/
+/.cache/
+
+# Python development artifacts
+__pycache__/
+*.py[cod]
+.venv/

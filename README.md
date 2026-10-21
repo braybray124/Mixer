@@ -1,21 +1,34 @@
-This is the pakky package manager.
+# Pakky
 
-Pakky is ment to be used for Linux from Scratch and the many other branches it is or has of it. It serves to be a package manager with many uses and very easy to the user. Also this will build packages from source like Portage my main insperation for this project and also the ports package manager for the crux linux distro.
+A small, Portage-inspired package manager planned for Linux From Scratch and MLFS.
 
-Soon maybe in the future i will add binary support and multi distro support so it can be deploy across multiable systems like Arch, Gentoo, LFS and debian and can be switch for system that it needs though rync files or changing the mirror list. For it and i play to crunch down how much of RAM it will need for building packages right now it is planned for 1GB and soon maybe lower if it is possible. Sorry if there is rapid changes over building this or removing blobs i don't need. So this will be the main project i am focusing on right now. 
+**Status:** planning and repository scaffolding. Package installation, dependency
+resolution, builds, and system updates are not implemented yet.
 
+## Project layout
 
-ALSO  packages or the main ebuilds but in my version will be called recipes and will rolling release with the BLFS and MLFS and LFS books. ALSO i am very sorry if your system breaks from it this is still in early development and feel free to add and change to this project and fix and add whatever is need to the main or in forks.
+| Path | Purpose |
+| --- | --- |
+| [src/](src/) | Future package-manager implementation |
+| [recipes/](recipes/) | Package descriptions and build instructions |
+| [config/](config/) | Future user configuration examples |
+| [profiles/](profiles/) | Supported system defaults and package sets |
+| [docs/](docs/design.md) | Design notes and open decisions |
+| [tests/](tests/) | Future tests and fixtures |
 
-#### 02/3/2026 
+## Initial goals
 
-Planning on fixing and renaming files to work with pakky project and make it work more simple in my words but still want to make it more easy to know what part of the project does what and adding some comments and notes in the code. Development of the reader for the packages is made in python and will be done within 3 weeks and will parse the packages that are in toml files and wil be using wget2 for most of the heavy work with packages due to being new and having multithread and can pass through flags to speed it up and common compiler will be GCC.
+- Build packages from source using readable recipes.
+- Track dependencies, installed packages, and file ownership.
+- Support the 64-bit and 32-bit requirements of an MLFS system.
+- Plan complete updates and preserve a recovery path for essential packages.
+- Allow matching binary packages later through the same installation format.
 
+Start with one supported LFS/MLFS profile. Broader distribution support and
+extensions are future ideas, outside the first version.
 
-#### 02/11/2026
+See [the design notes](docs/design.md) for the proposed components and next steps.
 
-Adding in modular design to pakky. I plan to make it powerful as portage or pacman though pakky modular system giving it the ability to add on mods to make it faster or change how it works over all. Tho this will make it a mass redesign and risk i am willing to take to make this project better for the end user. I also want to make it extensive and work as package manager across all systems like arch, gentoo, Crux, debian and ubuntu. making it something that any person can use and deploy packages with. The main design and feel i reachna and aim for is something like Portage, pkgutils and apt easy but powerful to use and making your system.
+## License
 
-####03/30/2026
-
-Sorry for no updates on the repo i been taking time off and also building it mostly offline just been fixing most home projects first. Also due to the new age laws i will not be complying with them no age verifcation with this package manager and if they dont like this they kneel downa and suck while hit them with tazers.
+See [LICENSE](LICENSE) for the GNU General Public License, version 3.

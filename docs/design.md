@@ -51,10 +51,25 @@ rollback must be defined before implementing core updates.
 Track the initial LFS/MLFS installation through package manifests. Do not guess
 file ownership when adopting an existing system.
 
-## Starting choices and open decisions
+## Bootstrap and future host dependencies
 
-Earlier notes proposed Python, TOML recipes, and wget2 for downloads. These
-remain starting points; this scaffold adds no runtime requirements yet.
+| Stage | Tools | Role |
+| --- | --- | --- |
+| Core bootstrap | GNU Make, Python 3.11+ with `sqlite3` | Setup entry point, planned TOML recipe parser and package database |
+| Source downloads | wget, wget2, or curl, plus a CA certificate bundle | One HTTPS downloader is sufficient. The checker detects available commands. |
+| Interactive setup | Python `curses` linked against ncurses, terminal info | The text checker remains available on minimal or headless systems. |
+| Recipe-specific builds | CMake, Ninja, Meson | Declare tools in each recipe. Meson uses Ninja for the planned backend. |
+| Database inspection | `sqlite3` CLI | Optional tool for troubleshooting. Python can open the database directly. |
+| Source build environment | Bash, coreutils, GNU tar, gzip, xz, bzip2, zstd, patch, GCC, binutils, libc headers | Provide the shell, archive support, patching, and toolchain required by the chosen recipes and profile. |
+| Additional recipe tools | pkg-config or pkgconf, Autoconf, Automake, Libtool, Git, language toolchains | Pull in only where recipes need them. Keep 32-bit libraries and headers explicit in MLFS recipes. |
+| Signed repository metadata | GnuPG or another selected signature verifier | Define the trusted keys and verification flow before enabling repository updates. |
+| Isolated builds | Linux namespaces with util-linux `unshare`, or another selected backend | Build away from the live filesystem and stage results before installation. |
+| Deployment and recovery | Profile-specific init, kernel, bootloader, and filesystem tools | Keep these requirements specific to the target root and its recovery method. |
+
+The menu reports tool availability. Minimum versions beyond Python and
+feature checks belong to the recipe or profile that needs them.
+
+## Open decisions
 
 Before implementation, define:
 

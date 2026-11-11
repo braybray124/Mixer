@@ -2,8 +2,18 @@
 
 A small, Portage-inspired package manager planned for Linux From Scratch and MLFS.
 
-**Status:** planning and repository scaffolding. Package installation, dependency
-resolution, builds, and system updates are not implemented yet.
+**Status:** bootstrap dependency checker and design notes. Package installation,
+dependency resolution, source builds, and system updates are planned.
+
+## Check your build host
+
+Run `make` or `make install` from this directory to open the ncurses
+dependency menu. Setup checks the host and reports missing tools. Pakky's
+installer is still planned, so these commands leave the host unchanged.
+
+Use `make check-deps` for plain-text output. It returns a nonzero status if a
+core prerequisite is missing. Setup also uses text output when the terminal
+or Python's curses module is unavailable.
 
 ## Project layout
 
